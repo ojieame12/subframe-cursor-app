@@ -1,0 +1,28 @@
+import * as SubframeCore from "@subframe/core";
+
+export const twClassNames = SubframeCore.createTwClassNames([
+  "text-caption",
+  "text-caption-bold",
+  "text-body",
+  "text-body-bold",
+  "text-heading-3(itlaic)",
+  "text-heading-2",
+  "text-heading-1",
+  "text-monospace-body",
+  "text-labels",
+  "text-logo-robetson",
+  "text-logo-jaming",
+  "text-logo-masculin",
+  "text-logo-blesson",
+  "text-italic",
+  "text-header-mobile",
+  "text-mobile",
+  "text-action",
+  "text-mobile-italic",
+  "text-head-mobile",
+  "text-body-mobile",
+  "text-metric",
+  "text-work-ex",
+  "text-work-ex-2",
+  "text-heading-4",
+]);
