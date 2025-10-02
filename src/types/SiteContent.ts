@@ -47,7 +47,7 @@ export interface IntakeData {
   accent: string;  // hex or token key
   preferences: {
     contactsMode: "mailing_list" | "contact_me";
-    eduMode: "education" | "certifications";
+    eduMode: "education" | "certifications" | "both";
     showTestimonials: boolean;
     showReferrals: boolean;
   };
@@ -194,6 +194,20 @@ export interface TemplatePreset {
   >;
 }
 
+// Section visibility configuration
+export interface SectionVisibility {
+  hero: boolean;
+  logos: boolean;
+  story: boolean;
+  achievements: boolean;
+  experience: boolean;
+  skills: boolean;
+  education: boolean;
+  certifications: boolean;
+  testimonials: boolean;
+  contact: boolean;
+}
+
 export interface SiteContentMeta {
   siteId: UUID;
   userId?: UUID;
@@ -201,6 +215,7 @@ export interface SiteContentMeta {
   styleId: string;
   accent: string; // hex or token
   published?: boolean;
+  sectionVisibility?: SectionVisibility;
 }
 
 export interface SiteContent {
@@ -268,6 +283,18 @@ export function createMockContent(): SiteContent {
       styleId: NeutralRedPalette.id,
       accent: NeutralRedPalette.defaultAccent,
       published: false,
+      sectionVisibility: {
+        hero: true,
+        logos: true,
+        story: true,
+        achievements: true,
+        experience: true,
+        skills: true,
+        education: true,
+        certifications: false, // Will be toggled based on eduMode
+        testimonials: true,
+        contact: true,
+      },
     },
     intake: {
       profilePhotoUrl:

@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Font Definitions */
+
+/* Blesson Font */
+@font-face {
+  font-family: 'Blesson';
+  src: url('/src/assets/fonts/Blesson.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Robertson Font */
+@font-face {
+  font-family: 'Robertson';
+  src: url('/src/assets/fonts/Robertson.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Jaming Font */
+@font-face {
+  font-family: 'Jaming';
+  src: url('/src/assets/fonts/Jaming.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Masculin Font */
+@font-face {
+  font-family: 'Masculin';
+  src: url('/src/assets/fonts/Masculin.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* TT Gateral Font Family */
+@font-face {
+  font-family: 'TT Gateral';
+  src: url('/src/assets/fonts/TTGateral-Thin.otf') format('opentype');
+  font-weight: 100;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TT Gateral';
+  src: url('/src/assets/fonts/TTGateral-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TT Gateral';
+  src: url('/src/assets/fonts/TTGateral-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Spectral Font (used as both Spec and SpectralJF) */
+@font-face {
+  font-family: 'Spec';
+  src: url('/src/assets/fonts/Spectral-ExtraLight.ttf') format('truetype');
+  font-weight: 100 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Spec';
+  src: url('/src/assets/fonts/Spectral-ExtraLightItalic.ttf') format('truetype');
+  font-weight: 100 200;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'SpectralJF';
+  src: url('/src/assets/fonts/Spectral-ExtraLightItalic.ttf') format('truetype');
+  font-weight: 100 200;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'SpectralJF';
+  src: url('/src/assets/fonts/Spectral-ExtraLight.ttf') format('truetype');
+  font-weight: 100 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+html {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* Account for fixed nav */
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  overflow-x: hidden;
+  background: #f5f5f5;
+  position: relative;
+  transition: background 0.3s ease;
+}
+
+.dark body {
+  background: #171717;
+}
+
+/* Removed animated gradient background for debugging */
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  33% {
+    transform: rotate(1deg) scale(1.01);
+  }
+  66% {
+    transform: rotate(-1deg) scale(0.99);
+  }
+}
+
+#root {
+  flex-grow: 1;
+  position: relative;
+  z-index: 1;
+}
+
+/* Custom text selection */
+::selection {
+  background-color: rgba(115, 115, 115, 0.2);
+  color: rgb(23, 23, 23);
+}
+
+/* Smooth transitions for interactive elements */
+button {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Removed noise texture for debugging */
+
+/* Subtle glassmorphic card styles */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #262626;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #a3a3a3;
+  border-radius: 5px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #737373;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #525252;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #737373;
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

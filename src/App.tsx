@@ -303,6 +303,25 @@ function App() {
   const { scrollY } = useScroll();
   const [isLoading, setIsLoading] = useState(true);
 
+  // Get section visibility configuration
+  const sectionVisibility = content?.meta?.sectionVisibility || {
+    hero: true,
+    logos: true,
+    story: true,
+    achievements: true,
+    experience: true,
+    skills: true,
+    education: true,
+    certifications: false,
+    testimonials: true,
+    contact: true,
+  };
+
+  // Determine which education mode to show
+  const showEducation = sectionVisibility.education && content?.intake?.preferences?.eduMode !== 'certifications';
+  const showCertifications = sectionVisibility.certifications || content?.intake?.preferences?.eduMode === 'certifications' || content?.intake?.preferences?.eduMode === 'both';
+  const showTestimonials = sectionVisibility.testimonials && content?.intake?.preferences?.showTestimonials !== false;
+
   // Subtle parallax effects
   const flowerY = useTransform(scrollY, [0, 500], [0, 50]);
 
@@ -712,9 +731,11 @@ function App() {
         </div>
 
         {/* Company Logos - Enhanced Carousel */}
-        <div className="w-full">
-          <LogoCarousel />
-        </div>
+        {sectionVisibility.logos && (
+          <div className="w-full">
+            <LogoCarousel />
+          </div>
+        )}
 
         {/* Alternative Logo Display Options - Uncomment to use */}
         {/* <LogoGrid variant="grid" /> */}
@@ -733,6 +754,7 @@ function App() {
         </motion.div>
 
         {/* Story Section */}
+        {sectionVisibility.story && (
         <div className="w-full max-w-[1280px] mx-auto px-8 mobile:px-4">
           <motion.div
             initial={{ opacity: 0 }}
@@ -807,8 +829,10 @@ function App() {
             </span>
           </motion.div>
         </div>
+        )}
 
         {/* Final Section */}
+        {sectionVisibility.story && (
         <div className="w-full flex justify-center">
           <motion.div
             initial={{ opacity: 0 }}
@@ -846,8 +870,10 @@ function App() {
           </div>
           </motion.div>
         </div>
+        )}
 
         {/* Achievements Section - Seamless Flow */}
+        {sectionVisibility.achievements && (
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -1063,14 +1089,18 @@ function App() {
             </div>
 
             {/* Work Experience Timeline - Autoplay with Hover */}
-            <div className="rounded-xl mt-8 py-4 w-full h-auto">
-              <TimelineAutoplay data={workExperienceData} />
-            </div>
+            {sectionVisibility.experience && (
+              <div className="rounded-xl mt-8 py-4 w-full h-auto">
+                <TimelineAutoplay data={workExperienceData} />
+              </div>
+            )}
 
           </div>
         </motion.div>
+        )}
 
         {/* Career Achievements Section */}
+        {sectionVisibility.achievements && (
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -1203,8 +1233,10 @@ function App() {
             </div>
           </div>
         </motion.div>
+        )}
 
         {/* Skillsets Section */}
+        {sectionVisibility.skills && (
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -1243,18 +1275,19 @@ function App() {
             />
           </div>
         </motion.div>
+        )}
 
         {/* Testimonials Section */}
-        <TestimonialsHorizontal />
+        {showTestimonials && <TestimonialsHorizontal />}
 
         {/* Education Section */}
-        <Education />
+        {showEducation && <Education />}
 
         {/* Certifications Section */}
-        <Certifications />
+        {showCertifications && <Certifications />}
 
         {/* Contact Section */}
-        <Contact />
+        {sectionVisibility.contact && <Contact />}
       </div>
 
       {/* Footer */}
