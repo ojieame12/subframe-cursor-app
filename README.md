@@ -2,7 +2,9 @@
 
 A design-to-code experiment for turning structured career information into a configurable personal portfolio. The project combines a Subframe-based React interface, a typed content model and early media-generation workflows to explore where AI can accelerate portfolio creation without removing human review.
 
-> **Prototype status:** this repository documents active product and technical exploration. It is not a production service. Sample portfolio content is fictional, publishing is stubbed and the current frontend and API both have known compile errors listed below.
+> **Prototype status:** this repository documents a product and technical exploration. It is not a production service. Sample portfolio content is fictional, publishing is stubbed and the current frontend and API both have known compile errors listed below.
+
+This is the **AI Portfolio Generator Prototype**, not the separate Rising UI experiment. The [deployment note](./DEPLOY_INSTRUCTIONS.md) is historical and does not establish a deployable current build.
 
 ## Product question
 
@@ -94,35 +96,45 @@ Resume + profile photo + preferences
 
 ## Current verification status
 
-Checked on 1 September 2026:
+Rechecked on 9 September 2026 against source `f21500f`, using Node 24.4.0 and npm 11.4.2:
 
-- dependency installation succeeds for the frontend;
+- locked dependency installation succeeds for the frontend with lifecycle scripts disabled;
 - frontend build fails on syntax errors in `src/App.tsx`;
 - frontend lint reports hook-rule, parsing and TypeScript hygiene issues;
-- API dependency installation succeeds;
+- API dependency installation succeeds, but no server lockfile is committed, so its resolved dependency graph is not reproducible from a lockfile;
 - API TypeScript build fails on a duplicate import and a missing provider reference.
+- No dedicated automated test suite or GitHub Actions workflow is configured in this revision.
 
-These are documented prototype debts rather than a production-readiness claim.
+These are documented prototype debts rather than a production-readiness claim. No API, database, queue, model or media-provider flow was started or exercised. A mock provider is not proof of an entirely offline or validated image pipeline.
 
-## Run locally
+## Inspect without starting services
 
 ### Frontend
 
 ```bash
-npm install
-npm run dev
+npm ci --ignore-scripts --no-audit --no-fund
+npm run build
+npm run lint
 ```
+
+Build and lint currently fail as described above. `npm run dev` is a Vite preview command, not a workaround that validates the source. The UI includes remote imagery and fictional sample content; do not submit real CVs, portraits or personal details to the prototype.
 
 ### API
 
 ```bash
 cd server
-npm install
-npm run dev
+npm install --ignore-scripts --package-lock=false --no-audit --no-fund
+./node_modules/.bin/tsc --noEmit -p tsconfig.json
 ```
 
-Copy `.env.example` to a local `.env` and add only the services you are testing. Never commit credentials or provider tokens.
+The API install resolves the manifest's current ranges because there is no server lockfile; it does not recreate a historical exact installation. Compilation still fails. A reviewed lockfile and compiled-start check are prerequisites for a reproducible integration setup, not completed work.
+
+For a future isolated integration, see [server environment notes](./server/README.md#env). Running from `server/` reads `server/.env`, not the root `.env`, unless the path or process environment is explicitly supplied. Blank optional URL placeholders in the root example currently fail schema validation; omit unused URL keys rather than adding dummy credentials. Never commit secrets, start provider flows or infer publishing capability from the placeholder routes.
 
 ## Why this repository is public
 
 This is a product-design and engineering case study: it shows how a generated portfolio can be modeled as a transparent system of content, jobs, validation and user approval—not just as a single prompt or opaque website generator.
+
+## Credits and reuse
+
+The UI began with Subframe and uses the frameworks and libraries listed in the manifests. Preserve generated component notices and third-party credits. This is public prototype source, not a claim of exclusive authorship or an established repository-wide reuse licence. Bundled fonts and external imagery require their own provenance and rights review; dependency licences do not automatically cover every asset.

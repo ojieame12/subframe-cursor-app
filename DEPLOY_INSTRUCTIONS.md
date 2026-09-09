@@ -1,70 +1,38 @@
-# Netlify Deployment Instructions
+# Historical Netlify deployment notes
 
-Your project is now ready to deploy to Netlify! The build was successful and all configurations are in place.
+**These notes do not establish a deployable current build.** The earlier
+assertion that the build succeeded and was ready to deploy is superseded by
+the [current verification status](./README.md#current-verification-status).
+The 9 September 2026 review reproduced frontend and API compilation failures.
+No deployment was performed in that review.
 
-## Option 1: Deploy via Netlify CLI (Quickest)
+## Configuration retained for reference
 
-1. Install Netlify CLI globally (if not already installed):
-```bash
-npm install -g netlify-cli
-```
+The checked-in `netlify.toml` describes a frontend build with:
 
-2. Run the deployment command:
-```bash
-netlify deploy
-```
+- command: `npm run build`;
+- output directory: `dist`;
+- a catch-all SPA rewrite to `/index.html`;
+- a historical Node 18 build setting.
 
-3. Follow the prompts:
-   - Choose "Create & configure a new site"
-   - Choose your team
-   - Give your site a name (optional)
+These are configuration values, not evidence of a successful build, complete
+image assets, correct routing on a hosted site or current runtime compatibility.
+The latest local review used Node 24.4.0; the old hosting runtime has not been
+reconciled or revalidated. A `dist` directory left from another checkout is not
+proof that the current source compiles.
 
-4. For production deployment:
-```bash
-netlify deploy --prod
-```
+## Before any new deployment
 
-## Option 2: Deploy via GitHub + Netlify (Automatic deployments)
+1. Resolve the frontend and API compiler failures and pass the documented checks
+   from a clean, reproducible installation.
+2. Choose and verify a supported runtime and API dependency lockfile. Verify
+   plain-Node API startup separately from TypeScript compilation.
+3. Review authentication, authorisation, media validation, consent, provider
+   integration and cost controls. Publishing and custom domains remain stubbed.
+4. Confirm image/font provenance and reuse rights; keep fictional content
+   clearly labelled and secrets out of the frontend bundle.
+5. Define a new, reviewed hosting plan and verify the deployed routes and assets.
 
-1. Push your code to a GitHub repository
-2. Go to [app.netlify.com](https://app.netlify.com)
-3. Click "Add new site" → "Import an existing project"
-4. Connect your GitHub account and select your repository
-5. The build settings are already configured in `netlify.toml`:
-   - Build command: `npm run build`
-   - Publish directory: `dist`
-6. Click "Deploy"
-
-## Option 3: Drag & Drop Deploy (Manual)
-
-1. Go to [app.netlify.com](https://app.netlify.com)
-2. Drag the `dist` folder (already built) to the deployment area
-3. Your site will be live immediately
-
-## Important Notes
-
-- The `dist` folder has been created with your production build
-- The `netlify.toml` file contains all necessary configuration
-- The site handles client-side routing correctly (SPA redirects are configured)
-- Remember to save your actual image files to the public folder:
-  - `/public/professional-woman.png`
-  - `/public/professional-woman-black.png`
-
-## After Deployment
-
-Your site will be available at a URL like: `https://[your-site-name].netlify.app`
-
-You can:
-- Set up a custom domain
-- Enable form handling
-- Configure environment variables if needed
-- Set up continuous deployment from GitHub
-
-## Quick Deploy Now
-
-For the fastest deployment right now, run:
-```bash
-npx netlify-cli deploy --dir=dist --prod
-```
-
-This will deploy your already-built site directly to Netlify!
+The public repository is the AI Portfolio Generator Prototype, not Rising UI
+or Nathan's current portfolio website. The old instant-production-deploy
+commands are intentionally no longer presented as a working setup path.

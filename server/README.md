@@ -2,15 +2,23 @@
 
 This is a minimal Express + BullMQ + Supabase skeleton designed to match the architecture and endpoints outlined for the AI portfolio generator.
 
+**Not ready for deployment.** Frontend and API compilation failures remain in
+the 9 September 2026 review. Read the [root verification status](../README.md#current-verification-status)
+before attempting startup. No API, queue, database or provider flow was
+exercised in that review. This project is separate from Rising UI.
+
 ## Scripts
 
 - Dev: `npm run dev` (ts in-memory)
 - Build: `npm run build`
-- Start: `npm start` (after build)
+- Start: `npm start` (after a passing build; plain-Node compiled startup still needs verification)
 
 ## Env
 
-Use the root `.env` or create a `server/.env` and configure:
+The entrypoint uses default dotenv loading from the process working directory.
+For `cd server` followed by `npm run dev`, use **`server/.env`**. A root `.env`
+is not automatically read; choosing another file requires an explicit dotenv
+path or process environment. Future isolated integrations may configure:
 
 - `API_PORT` (default 8787)
 - `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE`
@@ -19,9 +27,18 @@ Use the root `.env` or create a `server/.env` and configure:
 - Images: `IDENTITY_GEN_ENDPOINT`, `IDENTITY_GEN_AUTH`
 - Logos: `BRANDFETCH_API_KEY`, `LOGO_PROVIDER`
 
+The root `.env.example` is a broad inventory, not a tested starter file. In the
+current schema, optional `SUPABASE_URL` and `IDENTITY_GEN_ENDPOINT` keys must be
+omitted when unused: blank strings are not valid URLs. Do not invent provider
+credentials to pass validation. There is no committed API dependency lockfile;
+see the root service-free install/typecheck steps before assuming reproducibility.
+
 ## SQL Migrations
 
-Run `server/sql/001_init.sql` in your Supabase/Postgres to create initial tables and indexes. Add RLS policies when wiring Supabase Auth.
+`server/sql/001_init.sql` describes initial tables and indexes. Applying it
+changes database state and is not part of source inspection. Authentication,
+authorisation and row-level policies require review before any integration;
+do not use a customer database to explore this scaffold.
 
 ## Routes
 
@@ -32,7 +49,10 @@ Run `server/sql/001_init.sql` in your Supabase/Postgres to create initial tables
 - Testimonials: `POST /api/testimonials/request`, `GET /api/testimonials/:token`, `POST /api/testimonials/:token/submit`
 - Webhooks: `POST /webhooks/whatsapp`, `POST /webhooks/stripe`, `POST /webhooks/github`
 
-All handlers are stubs where external services are required. Replace TODOs with provider calls (Gemini 2.5 Flash Image, Brandfetch, 360dialog, Stripe, etc.).
+This route inventory describes a scaffold with partial implementations and
+placeholders, not verified end-to-end services. Provider integration, consent,
+validation and failure handling remain incomplete. Do not supply real personal
+documents or run paid provider calls as a source-review step.
 
 ## Queue
 
